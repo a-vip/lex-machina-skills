@@ -56,9 +56,11 @@ Every skill under `skills/*/SKILL.md` strictly conforms to **`agentskills.io`**,
 
 ---
 
-## Deliverable Templates, Launch Kit & Licensing
-- [**Live Interactive Legal Corpus Explorer (Zero Data Retention)**](https://a-vip.github.io/lex-machina/)
+## Deliverable Templates, Onboarding Guide, Launch Kit & Licensing
+- [**Live 8-Tab Interactive Legal Corpus Explorer (Zero Data Retention)**](https://a-vip.github.io/lex-machina/)
+- [**How to Use Lex Machina & Teach Any AI (Lawyers, Claude, ChatGPT, Cursor, Windsurf, Gemini)**](TEACH_YOUR_AI.md)
 - [**Agensi, MCP Registry, Glama, Smithery & Enterprise ZDR Launch Kit**](AGENSI_LAUNCH_KIT.md)
+- [**Report an AI Hallucination (Train the Self-Learning Flywheel)**](https://github.com/a-vip/lex-machina/issues/new?template=report-hallucination.yml) · [**Propose a New Global Law**](https://github.com/a-vip/lex-machina/issues/new?template=propose-new-law.yml)
 - [**Formal Legal Opinion & Bitemporal Compliance Memorandum (FIRAC + ABA 512 Certificate)**](templates/legal_memorandum_template.md)
 - [**Executive Board Briefing (2026–2028 Enforceability Timeline)**](templates/executive_briefing_template.md)
 - **Dual License ([`LICENSE`](LICENSE))**: Free under **CC BY-NC 4.0** for academic researchers, universities, and NGOs; **Commercial Enterprise License** required for law firm client advisory and commercial deployments (`licensing@lex-machina.org`).

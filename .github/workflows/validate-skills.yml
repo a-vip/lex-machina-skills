@@ -8,6 +8,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    # Weekly Mondays at 07:00 UTC (after lex-machina corpus refresh)
+    - cron: "0 7 * * 1"
 
 permissions:
   contents: read
@@ -80,3 +83,6 @@ jobs:
           assert bad.returncode == 1, f"Fabricated memo should fail verifier! stdout={bad.stdout}"
           print("OK Deterministic verifier passed positive & adversarial v3.0 checks!")
           EOF
+
+      - name: Verify live Edge MCP, Corpus Eval & Flywheel cross-repo parity
+        run: python scripts/sync_corpus_traps.py
