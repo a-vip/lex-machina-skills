@@ -27,12 +27,18 @@ from typing import Any
 STATUTE_MAX_ARTICLES: list[tuple[str, str, int]] = [
     (r"EU\s+AI\s+Act|Regulation\s*\(EU\)\s*2024/1689", "EU AI Act (2024/1689)", 113),
     (r"\bGDPR\b|Regulation\s*\(EU\)\s*2016/679", "EU GDPR (2016/679)", 99),
+    (r"Digital\s+Services\s+Act|\bDSA\b|Regulation\s*\(EU\)\s*2022/2065", "EU DSA (2022/2065)", 93),
+    (r"EU\s+Data\s+Act|Regulation\s*\(EU\)\s*2023/2854", "EU Data Act (2023/2854)", 50),
+    (r"Product\s+Liability\s+Directive|Directive\s*\(EU\)\s*2024/2853", "EU PLD (2024/2853)", 24),
     (r"Cyber\s+Resilience\s+Act|\bCRA\b|Regulation\s*\(EU\)\s*2024/2847", "EU CRA (2024/2847)", 71),
     (r"NIS\s*2|Directive\s*\(EU\)\s*2022/2555", "EU NIS2 (2022/2555)", 46),
     (r"\bDORA\b|Regulation\s*\(EU\)\s*2022/2554", "EU DORA (2022/2554)", 64),
     (r"CETS\s*(?:No\.?\s*)?225|CoE\s+AI\s+Convention", "CoE AI Convention (CETS 225)", 36),
     (r"Budapest\s+Convention|ETS\s*(?:No\.?\s*)?185", "Budapest Convention (ETS 185)", 48),
     (r"UN\s+Cybercrime\s+Convention|Hanoi\s+Convention|A/RES/79/243", "UN Hanoi Cybercrime Convention", 68),
+    (r"\bTPNW\b|Treaty\s+on\s+the\s+Prohibition\s+of\s+Nuclear\s+Weapons", "UN TPNW (2017)", 20),
+    (r"Rome\s+Statute", "Rome Statute of the ICC (1998)", 128),
+    (r"\bICCPR\b", "ICCPR (1966)", 53),
     (r"Additional\s+Protocol\s+II|\bAP\s*II\b", "Additional Protocol II (1977)", 28),
     (r"Additional\s+Protocol\s+I\b|\bAP\s*I\b", "Additional Protocol I (1977)", 102),
 ]
@@ -92,6 +98,26 @@ def audit_legal_text(text: str) -> dict[str, Any]:
         warnings.append(
             "STATUTORY PRECISION WARNING: Verify exact EU AI Act Article 73 serious incident timelines (2-day / 10-day / 15-day statutory windows, not GDPR's 72-hour clock)."
         )
+
+    # Bitemporal trap 5: Canada Bill C-27 / AIDA died on Jan 6, 2025 prorogation
+    if re.search(r"\b(?:Bill\s+C-27|AIDA)\b", text, re.I):
+        checked += 1
+        if re.search(r"\b(?:enacted|in\s+force|passed|binding\s+canadian)\b", text, re.I) and not re.search(
+            r"died|prorog|not\s+enacted|lapsed|terminated", text, re.I
+        ):
+            errors.append(
+                "BITEMPORAL STATUS ERROR: Canada Bill C-27 (AIDA/CPPA) died upon parliamentary prorogation on 2025-01-06 — it is NOT enacted law (cite PIPEDA and Quebec Law 25)."
+            )
+
+    # Bitemporal trap 6: Pending CJEU EU AI Act preliminary references cited as final judgments
+    if re.search(r"Mobilguru|C-829/26|C-245/25|C-159/25", text, re.I):
+        checked += 1
+        if re.search(r"\b(?:ruled|held|final\s+judgment|decided)\b", text, re.I) and not re.search(
+            r"pending|preliminary\s+reference|request\s+for", text, re.I
+        ):
+            warnings.append(
+                "JUDICIAL STATUS WARNING: CJEU EU AI Act cases C-829/26 (Mobilguru), C-245/25 (DZI), and C-159/25 (Rowicz) are PENDING preliminary references, not yet final rulings."
+            )
 
     status = "FAIL" if errors else ("WARN" if warnings else "PASS")
     return {
