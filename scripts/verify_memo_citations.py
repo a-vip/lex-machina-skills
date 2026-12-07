@@ -28,8 +28,12 @@ STATUTE_MAX_ARTICLES: list[tuple[str, str, int]] = [
     (r"EU\s+AI\s+Act|Regulation\s*\(EU\)\s*2024/1689", "EU AI Act (2024/1689)", 113),
     (r"\bGDPR\b|Regulation\s*\(EU\)\s*2016/679", "EU GDPR (2016/679)", 99),
     (r"Digital\s+Services\s+Act|\bDSA\b|Regulation\s*\(EU\)\s*2022/2065", "EU DSA (2022/2065)", 93),
+    (r"Digital\s+Markets\s+Act|\bDMA\b|Regulation\s*\(EU\)\s*2022/1925", "EU DMA (2022/1925)", 54),
+    (r"Data\s+Governance\s+Act|\bDGA\b|Regulation\s*\(EU\)\s*2022/868", "EU DGA (2022/868)", 38),
     (r"EU\s+Data\s+Act|Regulation\s*\(EU\)\s*2023/2854", "EU Data Act (2023/2854)", 50),
     (r"Product\s+Liability\s+Directive|Directive\s*\(EU\)\s*2024/2853", "EU PLD (2024/2853)", 24),
+    (r"Energy\s+Efficiency\s+Directive|\bEED\b|Directive\s*\(EU\)\s*2023/1791", "EU EED (2023/1791)", 39),
+    (r"Critical\s+Entities\s+Resilience|\bCER\b|Directive\s*\(EU\)\s*2022/2557", "EU CER (2022/2557)", 28),
     (r"Cyber\s+Resilience\s+Act|\bCRA\b|Regulation\s*\(EU\)\s*2024/2847", "EU CRA (2024/2847)", 71),
     (r"NIS\s*2|Directive\s*\(EU\)\s*2022/2555", "EU NIS2 (2022/2555)", 46),
     (r"\bDORA\b|Regulation\s*\(EU\)\s*2022/2554", "EU DORA (2022/2554)", 64),
@@ -117,6 +121,16 @@ def audit_legal_text(text: str) -> dict[str, Any]:
         ):
             warnings.append(
                 "JUDICIAL STATUS WARNING: CJEU EU AI Act cases C-829/26 (Mobilguru), C-245/25 (DZI), and C-159/25 (Rowicz) are PENDING preliminary references, not yet final rulings."
+            )
+
+    # Trap 7: Overstating blanket First Amendment / Section 230 immunity for AI companions or recommender algorithms
+    if re.search(r"(?:companion|character\.?ai|recommender|recommendation\s+algorithm|for\s+you\s+page)", text, re.I) and re.search(
+        r"\b(?:blanket|absolute|complete)\s+(?:first\s+amendment|section\s*230)\s+immunity\b", text, re.I
+    ):
+        checked += 1
+        if not re.search(r"garcia|anderson\s+v\.?\s+tiktok|sb\s*243", text, re.I):
+            warnings.append(
+                "CASE-LAW PRECISION WARNING: Courts rejected blanket First Amendment / Section 230 immunity in Garcia v. Character Technologies (M.D. Fla. May 2025) and Anderson v. TikTok (3d Cir. Aug 2024); also note California SB 243 (eff. Jan 1, 2026)."
             )
 
     status = "FAIL" if errors else ("WARN" if warnings else "PASS")

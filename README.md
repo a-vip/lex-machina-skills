@@ -1,13 +1,13 @@
-# Lex Machina Pro v3.0 — Planetary AI, Cyber, IHL & Case Law Agent Skills Suite
+# Lex Machina Pro v5.0 — Planetary AI, Data Center, Privacy, Cyber, IHL & 30-Case Litigation Agent Skills Suite
 
 [![Validate Skills & Verifier Hook](https://github.com/a-vip/lex-machina-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/a-vip/lex-machina-skills/actions/workflows/validate-skills.yml)
 [![Standard: agentskills.io](https://img.shields.io/badge/Spec-agentskills.io_v1-blue.svg)](https://agentskills.io)
 [![Claude Code Plugin](https://img.shields.io/badge/Claude_Code-Native_Plugin-purple.svg)](.claude-plugin/plugin.json)
 [![Agensi Compatible](https://img.shields.io/badge/Marketplace-agensi.io-teal.svg)](marketplace.json)
-[![Engine: lex-machina v3.0](https://img.shields.io/badge/Corpus_Engine-a--vip%2Flex--machina-orange.svg)](https://github.com/a-vip/lex-machina)
+[![Engine: lex-machina v5.0](https://img.shields.io/badge/Corpus_Engine-a--vip%2Flex--machina_v5.0-orange.svg)](https://github.com/a-vip/lex-machina)
 [![ABA Formal Opinion 512](https://img.shields.io/badge/Ethics-ABA_Opinion_512_Guardrails-brightgreen.svg)](scripts/verify_memo_citations.py)
 
-> **The only AI legal skill suite on Earth backed by 27 SHA-256-provenanced instruments across 5 continents, binding CJEU & ICJ case law, complete Geneva Conventions I–IV & AP I–II, bitemporal 2026 enforceability logic, concordance-aware token-level `git blame`, a deterministic ABA Formal Opinion 512 citation-verification hook, and a 150-case open empirical benchmark.**
+> **The only AI legal skill suite on Earth backed by 110 SHA-256-provenanced instruments across 90+ jurisdictions, 30 landmark court judgments & ongoing AI litigation dossiers (companions, radicalisation/s.230, cyber, data centers, privacy/scraping, copyright, hallucinations, healthcare), data-center energy laws, complete Geneva Conventions I–IV / AP I–II / CCW / TPNW / Rome Statute, 20 verified fact checks, 12 MCP tools, a deterministic ABA Formal Opinion 512 verification hook, and a 210-case open empirical benchmark.**
 
 ---
 
